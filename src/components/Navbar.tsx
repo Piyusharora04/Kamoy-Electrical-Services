@@ -28,11 +28,21 @@ export default function Navbar() {
 
   return (
     <>
+      <div className="fixed top-0 inset-x-0 z-50 hidden md:block">
+        <div className="bg-[#072d47]/95 border-b border-yellow-400/20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
+            <p className="text-blue-100 font-medium">Emergency electrician in Portmore - 24/7 rapid response</p>
+            <a href={telHref()} className="text-yellow-300 font-bold hover:text-yellow-200 transition-colors">
+              Call now for immediate help
+            </a>
+          </div>
+        </div>
+      </div>
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 md:top-9 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'navbar-glass shadow-2xl' : 'bg-transparent'
         }`}
       >

@@ -99,9 +99,9 @@ export default function Testimonials() {
             <Star className="w-4 h-4" fill="#ca8a04" />
             Customer Reviews
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5 tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
             Trusted by Homeowners
-            <span className="block" style={{ color: '#0B3C5D' }}>Across Portmore</span>
+            <span className="block mt-1" style={{ color: '#0B3C5D' }}>Across Portmore</span>
           </h2>
           <div className="flex items-center justify-center gap-3">
             <div className="flex">

@@ -63,9 +63,9 @@ export default function WhyChooseUs() {
             <Zap className="w-4 h-4" />
             Why Choose Kamoy
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-5" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            The Electrician You Can
-            <span className="gradient-text"> Actually Trust</span>
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-5 tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            The Electrician You Can{" "}
+            <span className="gradient-text">Actually Trust</span>
           </h2>
           <p className="text-blue-200 text-lg leading-relaxed">
             We don't just fix electrical problems — we build lasting relationships based on quality work and honest service.

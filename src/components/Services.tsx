@@ -120,11 +120,11 @@ export default function Services() {
             <Zap className="w-4 h-4" />
             Our Services
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5 tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
             Everything Electrical,
-            <span className="block" style={{ color: '#0B3C5D' }}>Done Perfectly</span>
+            <span className="block mt-1" style={{ color: '#0B3C5D' }}>Done Perfectly</span>
           </h2>
-          <p className="text-gray-600 text-lg leading-relaxed">
+          <p className="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
             From emergency repairs to full installations — we handle it all with precision, speed, and professionalism.
           </p>
         </motion.div>

@@ -60,9 +60,9 @@ export default function Contact() {
             <Phone className="w-4 h-4" />
             Get In Touch
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-5 tracking-tight" style={{ fontFamily: 'Poppins, sans-serif' }}>
             Ready to Get Started?
-            <span className="block" style={{ color: '#0B3C5D' }}>Let's Talk</span>
+            <span className="block mt-1" style={{ color: '#0B3C5D' }}>Let's Talk</span>
           </h2>
           <p className="text-gray-500 text-lg">
             Fill out the form or reach us directly. We'll get back to you within 30 minutes.

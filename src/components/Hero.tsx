@@ -64,7 +64,7 @@ export default function Hero() {
         />
       ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-30 md:pt-36 pb-20 md:pb-28 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <div>
@@ -96,11 +96,11 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.02] mb-6 tracking-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.02] mb-6 tracking-tight max-w-3xl"
             >
-              Fast &amp; Reliable
-              <span className="block gradient-text">Electrician Services</span>
-              <span className="block text-white">in {SITE.city}</span>
+              Fast &amp; Reliable{" "}
+              <span className="gradient-text">Electrician Services</span>
+              <span className="block text-white mt-1">in {SITE.city}</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -108,7 +108,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-blue-100 text-lg md:text-xl leading-relaxed mb-8 max-w-lg"
+              className="text-blue-100 text-lg md:text-xl leading-relaxed mb-8 max-w-xl"
             >
               Available 24/7 for emergency repairs, installations, and upgrades.
             </motion.p>
@@ -145,7 +145,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-wrap gap-4 text-blue-200 text-sm"
+              className="flex flex-wrap gap-4 text-blue-200 text-sm mb-4"
             >
               <span className="inline-flex items-center gap-2">
                 <Shield className="w-4 h-4 text-yellow-400" />
@@ -160,6 +160,10 @@ export default function Hero() {
                 Same-day availability
               </span>
             </motion.div>
+
+            <p className="text-xs text-blue-300 font-medium">
+              No call-out fees for standard inspections • Free quote in minutes
+            </p>
           </div>
 
           {/* Right — Glass Contact Card */}

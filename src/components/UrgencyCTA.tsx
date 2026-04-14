@@ -47,11 +47,11 @@ export default function UrgencyCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-4xl md:text-6xl font-black text-white mb-5 leading-tight"
+          className="text-4xl md:text-6xl font-black text-white mb-5 leading-tight tracking-tight"
           style={{ fontFamily: 'Poppins, sans-serif' }}
         >
-          Need an Electrician
-          <span className="block gradient-text">Urgently?</span>
+          Need an Electrician{" "}
+          <span className="gradient-text">Right Now?</span>
         </motion.h2>
 
         <motion.p
