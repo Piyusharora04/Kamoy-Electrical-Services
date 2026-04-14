@@ -81,7 +81,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section id="testimonials" className="py-24 md:py-32 bg-white relative overflow-hidden">
       {/* Decorative blobs */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-yellow-400/5 rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/5 rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -93,7 +93,7 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-20"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-600 text-sm font-semibold mb-5">
             <Star className="w-4 h-4" fill="#ca8a04" />

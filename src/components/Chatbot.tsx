@@ -37,6 +37,7 @@ export default function Chatbot() {
   const [tempData, setTempData] = useState<{ service?: string; phone?: string; time?: string; details?: string }>({});
   const [faqIndex, setFaqIndex] = useState<number | null>(null);
   const [unread, setUnread] = useState(1);
+  const [typing, setTyping] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,34 +48,34 @@ export default function Chatbot() {
   }, [open, messages]);
 
   const addMessage = (from: 'bot' | 'user', text: string) => {
-    setMessages((prev) => [...prev, { from, text }]);
+    if (from === 'bot') {
+      setTyping(true);
+      setTimeout(() => {
+        setTyping(false);
+        setMessages((prev) => [...prev, { from, text }]);
+      }, 1000 + text.length * 20); // Simulate typing speed
+    } else {
+      setMessages((prev) => [...prev, { from, text }]);
+    }
   };
 
   const handleMenu = (option: number) => {
     if (option === 1) {
       addMessage('user', 'Get a Quote');
-      setTimeout(() => {
-        addMessage('bot', 'Great! What service do you need a quote for? (e.g., Electrical Repairs, Wiring, Panel Upgrade, Lighting)');
-        setStep('quote-service');
-      }, 400);
+      addMessage('bot', 'Great! What service do you need a quote for? (e.g., Electrical Repairs, Wiring, Panel Upgrade, Lighting)');
+      setStep('quote-service');
     } else if (option === 2) {
       addMessage('user', 'Book a Service');
-      setTimeout(() => {
-        addMessage('bot', 'Perfect! What time works best for you? (e.g., "Tomorrow morning", "Saturday afternoon")');
-        setStep('book-time');
-      }, 400);
+      addMessage('bot', 'Perfect! What time works best for you? (e.g., "Tomorrow morning", "Saturday afternoon")');
+      setStep('book-time');
     } else if (option === 3) {
       addMessage('user', '⚡ Emergency Help');
-      setTimeout(() => {
-        addMessage('bot', '🚨 This sounds urgent! Please call us immediately for emergency assistance. Our team is standing by 24/7.');
-        setStep('emergency');
-      }, 400);
+      addMessage('bot', '🚨 This sounds urgent! Please call us immediately for emergency assistance. Our team is standing by 24/7.');
+      setStep('emergency');
     } else if (option === 4) {
       addMessage('user', 'Chat with us');
-      setTimeout(() => {
-        addMessage('bot', 'Sure! Here are some common questions. Tap one to get an instant answer:');
-        setStep('faq');
-      }, 400);
+      addMessage('bot', 'Sure! Here are some common questions. Tap one to get an instant answer:');
+      setStep('faq');
     }
   };
 
@@ -86,31 +87,23 @@ export default function Chatbot() {
     if (step === 'quote-service') {
       addMessage('user', val);
       setTempData((d) => ({ ...d, service: val }));
-      setTimeout(() => {
-        addMessage('bot', `Got it! You need a quote for: ${val}. What's the best phone number to reach you?`);
-        setStep('quote-phone');
-      }, 400);
+      addMessage('bot', `Got it! You need a quote for: ${val}. What's the best phone number to reach you?`);
+      setStep('quote-phone');
     } else if (step === 'quote-phone') {
       addMessage('user', val);
       setTempData((d) => ({ ...d, phone: val }));
-      setTimeout(() => {
-        addMessage('bot', `✅ Perfect! We'll call you at ${val} within 30 minutes with your free quote for ${tempData.service}. Is there anything else?`);
-        setStep('quote-confirm');
-      }, 400);
+      addMessage('bot', `✅ Perfect! We'll call you at ${val} within 30 minutes with your free quote for ${tempData.service}. Is there anything else?`);
+      setStep('quote-confirm');
     } else if (step === 'book-time') {
       addMessage('user', val);
       setTempData((d) => ({ ...d, time: val }));
-      setTimeout(() => {
-        addMessage('bot', `Got it — ${val}. Can you briefly describe what you need done?`);
-        setStep('book-details');
-      }, 400);
+      addMessage('bot', `Got it — ${val}. Can you briefly describe what you need done?`);
+      setStep('book-details');
     } else if (step === 'book-details') {
       addMessage('user', val);
       setTempData((d) => ({ ...d, details: val }));
-      setTimeout(() => {
-        addMessage('bot', `Got it — ${val}. Confirm booking for ${tempData.time}? (Yes/No)`);
-        setStep('book-confirm-user');
-      }, 400);
+      addMessage('bot', `Got it — ${val}. Confirm booking for ${tempData.time}? (Yes/No)`);
+      setStep('book-confirm-user');
     } else if (step === 'book-confirm-user') {
       addMessage('user', val);
       if (val.toLowerCase().includes('yes') || val.toLowerCase().includes('confirm')) {
@@ -125,27 +118,19 @@ export default function Chatbot() {
           },
           'your_public_key' // Replace with your EmailJS public key
         ).then(() => {
-          setTimeout(() => {
-            addMessage('bot', `✅ Booking confirmed! We'll see you at ${tempData.time}. We'll call you shortly to finalize. Is there anything else?`);
-            setStep('book-confirm');
-          }, 400);
+          addMessage('bot', `✅ Booking confirmed! We'll see you at ${tempData.time}. We'll call you shortly to finalize. Is there anything else?`);
+          setStep('book-confirm');
         }).catch(() => {
-          setTimeout(() => {
-            addMessage('bot', `✅ Booking confirmed! We'll see you at ${tempData.time}. We'll call you shortly to finalize. Is there anything else?`);
-            setStep('book-confirm');
-          }, 400);
+          addMessage('bot', `✅ Booking confirmed! We'll see you at ${tempData.time}. We'll call you shortly to finalize. Is there anything else?`);
+          setStep('book-confirm');
         });
       } else {
-        setTimeout(() => {
-          addMessage('bot', 'Booking cancelled. How else can I help you?');
-          setStep('menu');
-        }, 400);
+        addMessage('bot', 'Booking cancelled. How else can I help you?');
+        setStep('menu');
       }
     } else if (step === 'faq') {
       addMessage('user', val);
-      setTimeout(() => {
-        addMessage('bot', "I'm not sure about that. For specific questions, please call us at (876) 123-4567 and we'll be happy to help!");
-      }, 400);
+      addMessage('bot', "I'm not sure about that. For specific questions, please call us at (876) 123-4567 and we'll be happy to help!");
     }
   };
 
@@ -158,7 +143,7 @@ export default function Chatbot() {
       {/* Toggle Button */}
       <motion.button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-2xl bg-navy-gradient shadow-2xl flex items-center justify-center text-white"
+        className="fixed bottom-6 right-24 z-50 w-16 h-16 rounded-2xl bg-navy-gradient shadow-2xl flex items-center justify-center text-white relative"
         style={{ background: 'linear-gradient(135deg, #0B3C5D 0%, #072d47 100%)' }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -166,6 +151,7 @@ export default function Chatbot() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.5, type: 'spring', bounce: 0.5 }}
       >
+        <div className="absolute inset-0 rounded-2xl border-2 border-yellow-400/50 animate-pulse" />
         {open ? (
           <X className="w-6 h-6" />
         ) : (
@@ -179,13 +165,6 @@ export default function Chatbot() {
           >
             {unread}
           </motion.div>
-        )}
-        {!open && (
-          <motion.div
-            className="absolute -inset-1 rounded-2xl border-2 border-yellow-400/50"
-            animate={{ scale: [1, 1.15, 1], opacity: [0.8, 0, 0.8] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
         )}
       </motion.button>
 
@@ -247,6 +226,21 @@ export default function Chatbot() {
                   </div>
                 </motion.div>
               ))}
+              {typing && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex justify-start"
+                >
+                  <div className="bg-white px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm border border-slate-100">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
               <div ref={bottomRef} />
             </div>
 
@@ -305,7 +299,7 @@ export default function Chatbot() {
                         onClick={() => {
                           setFaqIndex(i);
                           addMessage('user', faq.q);
-                          setTimeout(() => addMessage('bot', faq.a), 400);
+                          addMessage('bot', faq.a);
                         }}
                         className="w-full text-left px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-xs text-gray-700 hover:text-blue-800 font-medium transition-all"
                         whileHover={{ x: 3 }}

@@ -59,7 +59,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.12 }}
-      className={`relative service-card group bg-white rounded-3xl p-7 border ${service.border} shadow-sm cursor-default`}
+      className={`relative service-card group bg-white rounded-3xl p-8 border ${service.border} shadow-lg hover:shadow-2xl cursor-default`}
     >
       {/* Badge */}
       {service.badge && (
@@ -99,7 +99,17 @@ export default function Services() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-section-gradient">
+    <section id="services" className="py-24 md:py-32 bg-section-gradient relative overflow-hidden">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-[0.02]">
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage: `radial-gradient(circle at 20% 80%, #FFD700 1px, transparent 1px), radial-gradient(circle at 80% 20%, #0B3C5D 1px, transparent 1px)`,
+            backgroundSize: '100px 100px',
+          }}
+        />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -107,7 +117,7 @@ export default function Services() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-20"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-600 text-sm font-semibold mb-5">
             <Zap className="w-4 h-4" />

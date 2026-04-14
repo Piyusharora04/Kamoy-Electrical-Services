@@ -3,7 +3,7 @@ import { Phone, Zap, Clock, ArrowRight } from 'lucide-react';
 
 export default function UrgencyCTA() {
   return (
-    <section className="py-20 bg-navy-gradient relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-navy-gradient relative overflow-hidden">
       {/* Animated background */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 opacity-10">
