@@ -125,7 +125,7 @@ export default function Testimonials() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -60 }}
                 transition={{ duration: 0.5, ease: 'easeInOut' }}
-                className="p-10 md:p-14 bg-gradient-to-br from-slate-50 to-blue-50 border border-slate-100 rounded-3xl relative"
+                className="p-10 md:p-14 premium-card border border-white/80 rounded-3xl relative"
               >
                 {/* Quote icon */}
                 <div className="absolute top-8 right-8 text-slate-200">
@@ -144,7 +144,7 @@ export default function Testimonials() {
 
                   <div className="flex-1">
                     <StarRating rating={testimonials[current].rating} />
-                    <blockquote className="text-gray-700 text-lg leading-relaxed mt-4 mb-6 italic">
+                    <blockquote className="text-gray-700 text-xl leading-relaxed mt-4 mb-6 italic">
                       "{testimonials[current].review}"
                     </blockquote>
                     <div>
@@ -163,7 +163,7 @@ export default function Testimonials() {
           <div className="flex items-center justify-between mt-8">
             <button
               onClick={prev}
-              className="w-12 h-12 rounded-2xl border-2 border-slate-200 hover:border-yellow-400 hover:bg-yellow-50 flex items-center justify-center text-gray-600 hover:text-yellow-600 transition-all duration-200 group"
+            className="w-12 h-12 rounded-2xl border-2 border-slate-200 hover:border-yellow-400 hover:bg-yellow-50 flex items-center justify-center text-gray-600 hover:text-yellow-600 transition-all duration-200 group shadow-sm hover:shadow-md"
             >
               <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
             </button>
@@ -185,7 +185,7 @@ export default function Testimonials() {
 
             <button
               onClick={next}
-              className="w-12 h-12 rounded-2xl border-2 border-slate-200 hover:border-yellow-400 hover:bg-yellow-50 flex items-center justify-center text-gray-600 hover:text-yellow-600 transition-all duration-200 group"
+            className="w-12 h-12 rounded-2xl border-2 border-slate-200 hover:border-yellow-400 hover:bg-yellow-50 flex items-center justify-center text-gray-600 hover:text-yellow-600 transition-all duration-200 group shadow-sm hover:shadow-md"
             >
               <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
             </button>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, MapPin, Clock, Send, CheckCircle, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import { SITE, telHref, waHref } from '../lib/site';
 
 const services = [
   'Electrical Repairs',
@@ -76,7 +77,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-slate-100">
+            <div className="premium-card rounded-3xl p-8 md:p-10 shadow-xl border border-white/80">
               {!submitted ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
@@ -89,7 +90,7 @@ export default function Contact() {
                       placeholder="e.g. John Smith"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white/90 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm"
                     />
                   </div>
 
@@ -103,7 +104,7 @@ export default function Contact() {
                       placeholder="e.g. (876) 123-4567"
                       value={formState.phone}
                       onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm"
+                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white/90 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm"
                     />
                   </div>
 
@@ -115,7 +116,7 @@ export default function Contact() {
                       required
                       value={formState.service}
                       onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-gray-900 transition-colors text-sm bg-white"
+                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-gray-900 transition-colors text-sm bg-white/90"
                     >
                       <option value="">Select a service...</option>
                       {services.map((s) => (
@@ -133,7 +134,7 @@ export default function Contact() {
                       placeholder="Describe the issue or what you need..."
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm resize-none"
+                      className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white/90 focus:border-yellow-400 focus:outline-none text-gray-900 placeholder-gray-400 transition-colors text-sm resize-none"
                     />
                   </div>
 
@@ -182,7 +183,7 @@ export default function Contact() {
                   </p>
                   <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 text-sm text-yellow-800">
                     <strong>Need urgent help?</strong> Don't wait — call us directly at{' '}
-                    <a href="tel:+18761234567" className="font-bold underline">(876) 123-4567</a>
+                    <a href={telHref()} className="font-bold underline">{SITE.phone.display}</a>
                   </div>
                 </motion.div>
               )}
@@ -202,9 +203,9 @@ export default function Contact() {
               {
                 icon: <Phone className="w-6 h-6" />,
                 title: 'Call Us Directly',
-                content: '(876) 123-4567',
+                content: SITE.phone.display,
                 sub: 'Available 24/7 for emergencies',
-                href: 'tel:+18761234567',
+                href: telHref(),
                 color: 'from-blue-500 to-blue-600',
               },
               {
@@ -212,7 +213,7 @@ export default function Contact() {
                 title: 'WhatsApp',
                 content: 'Send a Message',
                 sub: 'Fast response on WhatsApp',
-                href: 'https://wa.me/18761234567',
+                href: waHref("Hi Kamoy Electrical — I’d like a free quote."),
                 color: 'from-green-500 to-green-600',
               },
               {

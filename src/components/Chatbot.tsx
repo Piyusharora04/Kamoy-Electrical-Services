@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Phone, Send, ChevronLeft, Zap } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import { SITE, telHref } from '../lib/site';
 
 type Step =
   | 'menu'
@@ -130,7 +131,7 @@ export default function Chatbot() {
       }
     } else if (step === 'faq') {
       addMessage('user', val);
-      addMessage('bot', "I'm not sure about that. For specific questions, please call us at (876) 123-4567 and we'll be happy to help!");
+      addMessage('bot', `I'm not sure about that. For specific questions, please call us at ${SITE.phone.display} and we'll be happy to help!`);
     }
   };
 
@@ -143,7 +144,7 @@ export default function Chatbot() {
       {/* Toggle Button */}
       <motion.button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-24 z-50 w-16 h-16 rounded-2xl bg-navy-gradient shadow-2xl flex items-center justify-center text-white relative"
+        className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-navy-gradient shadow-2xl flex items-center justify-center text-white ring-1 ring-white/30"
         style={{ background: 'linear-gradient(135deg, #0B3C5D 0%, #072d47 100%)' }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -176,7 +177,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 20 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="fixed bottom-28 right-6 z-50 w-96 max-w-[calc(100vw-24px)] chatbot-container rounded-3xl overflow-hidden"
+            className="fixed right-2 sm:right-6 bottom-[5.5rem] sm:bottom-28 z-50 w-[calc(100vw-1rem)] sm:w-[23rem] md:w-[25rem] lg:w-[26rem] h-[70vh] max-h-[38rem] min-h-[26rem] chatbot-container rounded-3xl overflow-hidden border border-white/60 flex flex-col"
             style={{ background: '#fff' }}
           >
             {/* Header */}
@@ -205,7 +206,7 @@ export default function Chatbot() {
             </div>
 
             {/* Messages */}
-            <div className="h-72 overflow-y-auto p-4 space-y-3 bg-slate-50">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-slate-50 to-white">
               {messages.map((msg, i) => (
                 <motion.div
                   key={i}
@@ -218,7 +219,7 @@ export default function Chatbot() {
                     className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                       msg.from === 'user'
                         ? 'bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-br-sm'
-                        : 'bg-white text-gray-800 shadow-sm border border-slate-100 rounded-bl-sm'
+                        : 'bg-white text-gray-800 shadow-md border border-slate-100 rounded-bl-sm'
                     }`}
                     style={msg.from === 'user' ? { background: 'linear-gradient(135deg, #0B3C5D, #072d47)' } : {}}
                   >
@@ -272,13 +273,13 @@ export default function Chatbot() {
               {step === 'emergency' && (
                 <div className="space-y-3">
                   <motion.a
-                    href="tel:+18761234567"
+                    href={telHref()}
                     className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl btn-primary font-bold text-sm glow-yellow"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     <Phone className="w-4 h-4" />
-                    Call Now — (876) 123-4567
+                    Call Now — {SITE.phone.display}
                   </motion.a>
                   <button
                     onClick={() => setStep('menu')}
@@ -322,7 +323,7 @@ export default function Chatbot() {
               {(step === 'quote-confirm' || step === 'book-confirm') && (
                 <div className="space-y-2">
                   <motion.a
-                    href="tel:+18761234567"
+                    href={telHref()}
                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl btn-primary font-bold text-sm"
                     whileHover={{ scale: 1.02 }}
                   >

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Phone, MessageCircle, Star, Users, Shield, Clock } from 'lucide-react';
+import { SITE, telHref, waHref } from '../lib/site';
 
 export default function Hero() {
   const handleQuote = () => {
@@ -59,15 +60,27 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <div>
-            {/* Badge */}
+            {/* Trust strip (above headline) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-yellow-400/30 text-yellow-300 text-sm font-medium mb-6"
+              className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 rounded-full glass border border-yellow-400/30 text-yellow-200 text-sm font-semibold mb-6"
             >
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-              Available 24/7 — Emergency Response
+              <span className="inline-flex items-center gap-2">
+                <Star className="w-4 h-4 star-filled" fill="#FFD700" />
+                <span>4.8 Rating</span>
+              </span>
+              <span className="hidden sm:inline text-white/25">|</span>
+              <span className="inline-flex items-center gap-2">
+                <Users className="w-4 h-4 text-yellow-400" />
+                <span>30+ Happy Customers</span>
+              </span>
+              <span className="hidden sm:inline text-white/25">|</span>
+              <span className="inline-flex items-center gap-2">
+                <Clock className="w-4 h-4 text-yellow-400" />
+                <span>24/7 Service</span>
+              </span>
             </motion.div>
 
             {/* Main Heading */}
@@ -75,27 +88,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.05] mb-6"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.02] mb-6 tracking-tight"
             >
               Fast &amp; Reliable
-              <br />
-              <span className="gradient-text">Electrician</span>
-              <br />
-              <span className="text-white">Services</span>
+              <span className="block gradient-text">Electrician Services</span>
+              <span className="block text-white">in {SITE.city}</span>
             </motion.h1>
-
-            {/* Location pill */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="inline-flex items-center gap-2 text-blue-200 text-lg font-medium mb-6"
-            >
-              <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-              </svg>
-              Serving Portmore &amp; Surrounding Areas
-            </motion.div>
 
             {/* Subheadline */}
             <motion.p
@@ -104,7 +102,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-blue-100 text-lg md:text-xl leading-relaxed mb-8 max-w-lg"
             >
-              Emergency repairs, installations, and upgrades done right — the first time. Licensed, insured, and ready when you need us most.
+              Available 24/7 for emergency repairs, installations, and upgrades.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -115,13 +113,13 @@ export default function Hero() {
               className="flex flex-col sm:flex-row gap-4 mb-10"
             >
               <motion.a
-                href="tel:+18761234567"
+                href={telHref()}
                 className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl btn-primary text-base font-bold shadow-2xl glow-yellow"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <Phone className="w-5 h-5" />
-                Call Now — Free Estimate
+                Call Now — Available 24/7
               </motion.a>
               <motion.button
                 onClick={handleQuote}
@@ -134,29 +132,25 @@ export default function Hero() {
               </motion.button>
             </motion.div>
 
-            {/* Trust Signals */}
+            {/* Micro reassurance */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex flex-wrap gap-6"
+              className="flex flex-wrap gap-4 text-blue-200 text-sm"
             >
-              <div className="flex items-center gap-2">
-                <div className="flex">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 star-filled" fill="#FFD700" />
-                  ))}
-                </div>
-                <span className="text-white font-semibold text-sm">4.8 Rated</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-yellow-400" />
-                <span className="text-white font-semibold text-sm">30+ Happy Customers</span>
-              </div>
-              <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-2">
                 <Shield className="w-4 h-4 text-yellow-400" />
-                <span className="text-white font-semibold text-sm">Licensed &amp; Insured</span>
-              </div>
+                Licensed &amp; Insured
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="text-yellow-400">✓</span>
+                Upfront pricing
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="text-yellow-400">✓</span>
+                Same-day availability
+              </span>
             </motion.div>
           </div>
 
@@ -167,7 +161,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
             className="hidden lg:block float-animation"
           >
-            <div className="glass-dark rounded-3xl p-8 shadow-2xl max-w-sm ml-auto">
+            <div className="glass-dark rounded-3xl p-8 shadow-2xl max-w-sm ml-auto ring-1 ring-white/20">
               {/* Header */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center shadow-lg">
@@ -187,9 +181,9 @@ export default function Hero() {
               {/* Stats */}
               <div className="grid grid-cols-2 gap-3 mb-6">
                 {[
-                  { label: 'Response Time', value: '< 1 Hour', icon: <Clock className="w-4 h-4" /> },
+                  { label: 'Jobs Completed', value: '500+', icon: <Shield className="w-4 h-4" /> },
+                  { label: 'Experience', value: '10+ Years', icon: <Clock className="w-4 h-4" /> },
                   { label: 'Customer Rating', value: '4.8 / 5.0', icon: <Star className="w-4 h-4" fill="#FFD700" /> },
-                  { label: 'Jobs Completed', value: '30+', icon: <Shield className="w-4 h-4" /> },
                   { label: 'Availability', value: '24 / 7', icon: <span className="text-sm">⚡</span> },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white/5 border border-white/10 rounded-2xl p-3">
@@ -205,14 +199,14 @@ export default function Hero() {
               {/* CTA Buttons */}
               <div className="space-y-3">
                 <a
-                  href="tel:+18761234567"
+                  href={telHref()}
                   className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl btn-primary font-bold text-sm"
                 >
                   <Phone className="w-4 h-4" />
-                  +1 (876) 123-4567
+                  {SITE.phone.display}
                 </a>
                 <a
-                  href="https://wa.me/18761234567"
+                  href={waHref("Hi Kamoy Electrical — I’d like a free quote.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl whatsapp-btn text-white font-bold text-sm transition-all duration-300 hover:opacity-90 hover:scale-[1.02]"

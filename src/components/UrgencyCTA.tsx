@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Phone, Zap, Clock, ArrowRight } from 'lucide-react';
+import { SITE, telHref, waHref } from '../lib/site';
 
 export default function UrgencyCTA() {
   return (
@@ -92,18 +93,18 @@ export default function UrgencyCTA() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <motion.a
-            href="tel:+18761234567"
+            href={telHref()}
             className="group relative inline-flex items-center gap-4 px-10 py-5 rounded-2xl btn-primary text-xl font-black shadow-2xl glow-yellow overflow-hidden"
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
           >
             <Phone className="w-6 h-6" />
-            <span>Call Now — (876) 123-4567</span>
+            <span>Call Now — {SITE.phone.display}</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </motion.a>
 
           <motion.a
-            href="https://wa.me/18761234567"
+            href={waHref("Hi Kamoy Electrical — I need an electrician urgently.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-8 py-5 rounded-2xl border-2 border-white/20 text-white text-lg font-bold hover:bg-white/10 hover:border-white/40 transition-all duration-300"

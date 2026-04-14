@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Menu, X, Zap } from 'lucide-react';
+import { telHref } from '../lib/site';
 
 const navLinks = [
   { label: 'Services', href: '#services' },
@@ -74,7 +75,7 @@ export default function Navbar() {
             {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <motion.a
-                href="tel:+18761234567"
+                href={telHref()}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl btn-primary text-sm font-bold shadow-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -117,7 +118,7 @@ export default function Navbar() {
               ))}
               <div className="pt-4">
                 <a
-                  href="tel:+18761234567"
+                  href={telHref()}
                   className="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl btn-primary text-sm font-bold"
                 >
                   <Phone className="w-4 h-4" />

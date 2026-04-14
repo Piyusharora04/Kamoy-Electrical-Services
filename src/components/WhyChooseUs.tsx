@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Clock, Award, DollarSign, ShieldCheck, Zap } from 'lucide-react';
+import { telHref } from '../lib/site';
 
 const features = [
   {
@@ -134,7 +135,7 @@ export default function WhyChooseUs() {
             </div>
           </div>
           <motion.a
-            href="tel:+18761234567"
+            href={telHref()}
             className="flex-shrink-0 px-8 py-3.5 rounded-2xl btn-primary font-bold text-sm shadow-xl"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Zap, Phone, MapPin, Mail } from 'lucide-react';
+import { SITE, telHref } from '../lib/site';
 
 const quickLinks = [
   { label: 'Services', href: '#services' },
@@ -106,13 +107,13 @@ export default function Footer() {
             <h4 className="text-white font-bold text-base mb-5" style={{ fontFamily: 'Poppins, sans-serif' }}>Contact Us</h4>
             <ul className="space-y-4">
               <li>
-                <a href="tel:+18761234567" className="flex items-start gap-3 text-blue-200 hover:text-yellow-400 transition-colors group">
+                <a href={telHref()} className="flex items-start gap-3 text-blue-200 hover:text-yellow-400 transition-colors group">
                   <div className="w-8 h-8 rounded-lg bg-yellow-400/10 flex items-center justify-center flex-shrink-0 group-hover:bg-yellow-400/20 transition-colors">
                     <Phone className="w-4 h-4 text-yellow-400" />
                   </div>
                   <div>
                     <div className="text-xs text-blue-300 mb-0.5">Phone</div>
-                    <div className="text-sm font-semibold">(876) 123-4567</div>
+                    <div className="text-sm font-semibold">{SITE.phone.display}</div>
                   </div>
                 </a>
               </li>

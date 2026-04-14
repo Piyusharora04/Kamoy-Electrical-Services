@@ -9,8 +9,7 @@ import UrgencyCTA from './components/UrgencyCTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
-import StickyCallBtn from './components/StickyCallBtn';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+import MobileStickyBar from './components/MobileStickyBar';
 
 export default function App() {
   return (
@@ -48,11 +47,8 @@ export default function App() {
       {/* Floating Chatbot */}
       <Chatbot />
 
-      {/* Floating WhatsApp */}
-      <FloatingWhatsApp />
-
-      {/* Mobile Sticky Call Button */}
-      <StickyCallBtn />
+      {/* Mobile Sticky Bottom Bar */}
+      <MobileStickyBar />
     </div>
   );
 }

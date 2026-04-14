@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Wrench, Zap, AlertTriangle, Lightbulb, LayoutGrid, ChevronRight } from 'lucide-react';
+import { telHref } from '../lib/site';
 
 const services = [
   {
@@ -28,7 +29,7 @@ const services = [
     color: 'from-red-500/20 to-orange-500/10',
     border: 'border-red-400/30',
     iconBg: 'from-red-500 to-red-600',
-    badge: '24/7 Emergency',
+    badge: '🔥 MOST REQUESTED',
   },
   {
     icon: <Lightbulb className="w-7 h-7" />,
@@ -59,15 +60,11 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.12 }}
-      className={`relative service-card group bg-white rounded-3xl p-8 border ${service.border} shadow-lg hover:shadow-2xl cursor-default`}
+      className={`relative service-card premium-card group rounded-3xl p-8 border ${service.border} hover:shadow-2xl cursor-default`}
     >
       {/* Badge */}
       {service.badge && (
-        <div className={`absolute -top-3 right-6 px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg ${
-          service.badge === '24/7 Emergency'
-            ? 'bg-gradient-to-r from-red-500 to-red-600'
-            : 'bg-gradient-to-r from-green-500 to-green-600'
-        }`}>
+        <div className="absolute -top-3 right-6 px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg bg-gradient-to-r from-red-500 to-red-600">
           {service.badge}
         </div>
       )}
@@ -81,7 +78,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
       <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
       <div className="relative">
-        <h3 className="text-gray-900 font-bold text-xl mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>
+        <h3 className="text-gray-900 font-extrabold text-xl mb-3" style={{ fontFamily: 'Poppins, sans-serif' }}>
           {service.title}
         </h3>
         <p className="text-gray-600 text-sm leading-relaxed mb-4">
@@ -127,10 +124,12 @@ export default function Services() {
             Everything Electrical,
             <span className="block" style={{ color: '#0B3C5D' }}>Done Perfectly</span>
           </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
+          <p className="text-gray-600 text-lg leading-relaxed">
             From emergency repairs to full installations — we handle it all with precision, speed, and professionalism.
           </p>
         </motion.div>
+
+        <div className="section-divider mb-10" />
 
         {/* Grid - 5 cards: 3 top + 2 bottom centered */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -154,7 +153,7 @@ export default function Services() {
         >
           <p className="text-gray-500 mb-4">Don't see what you need? We handle all electrical work.</p>
           <motion.a
-            href="tel:+18761234567"
+            href={telHref()}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl btn-primary font-bold text-base shadow-xl"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
