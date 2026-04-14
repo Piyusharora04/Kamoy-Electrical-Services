@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { Phone, MessageCircle, Star, Users, Shield, Clock } from 'lucide-react';
 import { SITE, telHref, waHref } from '../lib/site';
 
 export default function Hero() {
+  const [imgError, setImgError] = useState(false);
   const handleQuote = () => {
     const el = document.querySelector('#contact');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -12,12 +14,18 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img
-          src="/images/hero-bg.jpg"
-          alt="Professional electrician at work"
-          className="w-full h-full object-cover object-center"
-          loading="eager"
-        />
+        {!imgError && (
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-bg.jpg`}
+            alt="Professional electrician at work"
+            className="w-full h-full object-cover object-center"
+            loading="eager"
+            onError={() => setImgError(true)}
+          />
+        )}
+        {imgError && (
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,215,0,0.15),transparent_35%),linear-gradient(135deg,#072d47_0%,#0B3C5D_55%,#0a3354_100%)]" />
+        )}
         <div className="absolute inset-0 hero-overlay" />
         {/* Extra gradient at bottom for smooth transition */}
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-50 to-transparent" />
